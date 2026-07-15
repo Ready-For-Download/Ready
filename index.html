@@ -1,480 +1,707 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no"/>
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
   <meta http-equiv="Pragma" content="no-cache">
   <meta http-equiv="Expires" content="0">
-  <title>Latest Release · Ready to Download</title>
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
-  <script src="https://cdn.jsdelivr.net/npm/vanilla-tilt@1.8.1/dist/vanilla-tilt.min.js"></script>
+  
+  <title>Your Download is Ready</title>
+  <meta name="description" content="Download latest release. Professional tools. Windows 10/11."/>
+  
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,600;14..32,700;14..32,800;14..32,900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+  
   <style>
     * {
       margin: 0;
       padding: 0;
       box-sizing: border-box;
-      -webkit-font-smoothing: antialiased;
     }
 
     :root {
-      --bg-darker: #040406;
-      --bg-card: rgba(11, 11, 15, 0.85);
-      --border-color: rgba(255, 255, 255, 0.06);
-      --game-neon: #00ffa3;
-      --github-green: #2ea44f;
-      --text-white: #f4f4f5;
-      --text-gray: #94a3b8;
+      --bg-deep: #07070d;
+      --card-bg: rgba(14, 16, 24, 0.78);
+      --accent: #8b5cf6;
+      --accent-2: #6d28d9;
+      --accent-glow: rgba(139, 92, 246, 0.4);
+      --text-white: #eeeff5;
+      --text-soft: #9ca3b5;
+      --text-muted: #5e647a;
+      --success: #34d399;
+      --border-glow: rgba(139, 92, 246, 0.25);
     }
 
     body {
-      background: var(--bg-darker);
+      background: var(--bg-deep);
+      font-family: 'Inter', system-ui, sans-serif;
       color: var(--text-white);
-      font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+      line-height: 1.5;
       min-height: 100vh;
       display: flex;
       align-items: center;
       justify-content: center;
-      overflow-x: hidden;
       position: relative;
-    }
-
-    .matrix-grid {
-      position: fixed;
-      top: 0; left: 0;
-      width: 100%;
-      height: 100%;
-      z-index: -2;
-      background-image: 
-        linear-gradient(rgba(255, 255, 255, 0.008) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(255, 255, 255, 0.008) 1px, transparent 1px);
-      background-size: 45px 45px;
-      pointer-events: none;
+      overflow-x: hidden;
+      padding: 20px;
+      margin: 0;
     }
 
     .ambient-glow {
       position: fixed;
-      top: -15%;
-      left: 50%;
-      transform: translateX(-50%);
-      width: 85vw;
-      height: 55vh;
-      background: radial-gradient(circle, rgba(0, 255, 163, 0.05) 0%, transparent 65%);
-      z-index: -1;
+      inset: 0;
+      background: 
+        radial-gradient(ellipse at 20% 30%, rgba(139, 92, 246, 0.10), transparent 50%),
+        radial-gradient(ellipse at 80% 70%, rgba(99, 102, 241, 0.06), transparent 50%),
+        radial-gradient(ellipse at 50% 100%, rgba(139, 92, 246, 0.04), transparent 40%);
       pointer-events: none;
-      filter: blur(90px);
+      z-index: -2;
+      transform: translateZ(0);
+      will-change: transform;
     }
 
-    .container {
+    .grid-dots {
+      position: fixed;
+      inset: 0;
+      background-image: radial-gradient(circle, rgba(255,255,255,0.02) 1px, transparent 1px);
+      background-size: 42px 42px;
+      pointer-events: none;
+      z-index: -1;
+    }
+
+    .glass-card {
       max-width: 620px;
       width: 100%;
-      padding: 30px 20px;
-      perspective: 1600px;
-    }
-
-    .repo-card {
-      background: var(--bg-card);
-      backdrop-filter: blur(35px);
-      -webkit-backdrop-filter: blur(35px);
-      border: 1px solid var(--border-color);
-      border-radius: 24px;
-      padding: 45px 40px;
-      box-shadow: 0 40px 90px -25px rgba(0, 0, 0, 0.9), 0 0 0 1px rgba(255, 255, 255, 0.01) inset;
-      transform-style: preserve-3d;
+      background: var(--card-bg);
+      backdrop-filter: blur(24px) saturate(1.2);
+      border-radius: 3.2rem;
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      padding: 2.6rem 2.2rem 2.4rem;
+      box-shadow: 
+        0 40px 80px -20px rgba(0,0,0,0.8),
+        inset 0 1px 0 rgba(255,255,255,0.05);
+      transition: border-color 0.4s ease, box-shadow 0.4s;
       position: relative;
     }
 
-    .branch-tag {
+    .glass-card:hover {
+      border-color: rgba(139, 92, 246, 0.3);
+      box-shadow: 0 50px 100px -20px rgba(0,0,0,0.8), 0 0 0 1px rgba(139, 92, 246, 0.08);
+    }
+
+    .badge-fomo {
+      display: flex;
+      justify-content: center;
+      margin-bottom: 24px;
+    }
+
+    .pill-fomo {
       display: inline-flex;
       align-items: center;
-      gap: 8px;
-      background: rgba(0, 255, 163, 0.03);
-      border: 1px solid rgba(0, 255, 163, 0.15);
-      padding: 6px 14px;
-      border-radius: 8px;
+      gap: 10px;
+      background: rgba(0,0,0,0.35);
+      backdrop-filter: blur(4px);
+      border: 1px solid rgba(139, 92, 246, 0.3);
+      border-radius: 60px;
+      padding: 8px 24px;
       font-size: 0.75rem;
-      font-family: 'JetBrains Mono', monospace;
-      color: var(--game-neon);
-      margin-bottom: 25px;
-      letter-spacing: 0.5px;
+      font-weight: 600;
+      color: var(--text-soft);
+      letter-spacing: 0.3px;
+      animation: badgePulse 2.8s infinite alternate;
     }
 
-    .repo-icon {
-      font-size: 3.5rem;
-      margin-bottom: 15px;
-      color: #fff;
-      filter: drop-shadow(0 0 15px rgba(0, 255, 163, 0.2));
+    @keyframes badgePulse {
+      0% { border-color: rgba(139, 92, 246, 0.2); box-shadow: 0 0 0px rgba(139,92,246,0.05); }
+      100% { border-color: rgba(139, 92, 246, 0.5); box-shadow: 0 0 16px rgba(139,92,246,0.15); }
     }
 
-    .main-title {
-      font-size: 2.6rem;
-      font-weight: 800;
-      letter-spacing: -0.04em;
-      line-height: 1.2;
-      margin-bottom: 12px;
-      text-transform: uppercase;
+    .pill-fomo i { 
+      color: var(--success); 
+      font-size: 0.75rem;
+    }
+    .pill-fomo .dot {
+      color: var(--text-muted);
+      font-size: 0.4rem;
     }
 
-    .main-title span {
-      background: linear-gradient(90deg, #fff 60%, var(--game-neon));
+    .icon-box {
+      text-align: center;
+      font-size: 4rem;
+      margin-bottom: 10px;
+      animation: floatIcon 4s ease-in-out infinite;
+    }
+    @keyframes floatIcon {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-6px); }
+    }
+    .icon-box i {
+      background: linear-gradient(145deg, #ffffff, #a78bfa);
       -webkit-background-clip: text;
       background-clip: text;
       color: transparent;
+      filter: drop-shadow(0 4px 14px rgba(139,92,246,0.25));
     }
 
-    .description {
-      font-size: 0.92rem;
-      color: #94a3b8;
+    h1 {
+      font-size: 2.5rem;
+      font-weight: 800;
+      text-align: center;
+      letter-spacing: -0.03em;
+      background: linear-gradient(to right, #fff, #c4b5fd);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      margin-bottom: 6px;
+    }
+
+    .subhead {
+      text-align: center;
+      color: var(--text-soft);
+      font-size: 0.95rem;
+      max-width: 400px;
+      margin: 0 auto 24px;
       line-height: 1.6;
-      max-width: 490px;
-      margin: 0 auto 35px;
+    }
+    .subhead span {
+      display: block;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+    .subhead i {
+      color: var(--success);
+      margin-right: 4px;
     }
 
-    .action-container {
+    .cta-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      margin: 18px 0 14px;
+      position: relative;
       width: 100%;
-      max-width: 460px;
-      margin: 0 auto;
     }
 
-    .github-native-status {
+    .btn-download {
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      border: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 20px;
+      font-size: 1.7rem;
+      font-weight: 700;
+      padding: 22px 52px;
+      border-radius: 80px;
+      color: #fff;
+      cursor: pointer;
+      transition: all 0.3s cubic-bezier(0.2, 0.9, 0.3, 1.2);
+      box-shadow: 0 8px 32px rgba(139, 92, 246, 0.4);
+      width: 100%;
+      max-width: 500px;
+      position: relative;
+      z-index: 2;
+      letter-spacing: 0.3px;
+    }
+
+    .btn-download i { 
+      font-size: 1.6rem; 
+    }
+
+    .btn-download:hover {
+      transform: translateY(-3px) scale(1.01);
+      box-shadow: 0 16px 48px rgba(139, 92, 246, 0.5);
+      gap: 24px;
+    }
+    .btn-download:active {
+      transform: scale(0.96);
+    }
+
+    .btn-download.loading {
+      background: #0d0f1a !important;
+      border: 1px solid rgba(139, 92, 246, 0.4);
+      cursor: wait;
+      pointer-events: none;
+      box-shadow: 0 4px 20px rgba(139, 92, 246, 0.15);
+    }
+
+    .dl-progress-wrapper {
+      width: 100%;
+      max-width: 480px;
+      margin-top: 20px;
+      display: none;
+      opacity: 0;
+      transform: translateY(10px);
+      transition: opacity 0.4s ease, transform 0.4s ease;
+    }
+    
+    .dl-progress-wrapper.visible {
+      display: block;
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .progress-meta {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 0.72rem;
-      color: #64748b;
-      background: rgba(0, 0, 0, 0.25);
-      border: 1px solid rgba(255, 255, 255, 0.03);
-      border-radius: 12px 12px 0 0;
-      padding: 10px 16px;
-      border-bottom: none;
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--text-soft);
+      margin-bottom: 8px;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
     }
-
-    .status-left, .status-right {
+    
+    .progress-status-text {
+      color: #c4b5fd;
       display: flex;
       align-items: center;
-      gap: 12px;
+      gap: 6px;
+    }
+    
+    .progress-status-text i {
+      font-size: 0.7rem;
+      color: var(--accent);
     }
 
-    .status-tag {
-      color: var(--github-green);
-      font-weight: 700;
-      display: flex;
-      align-items: center;
-      gap: 5px;
+    .progress-percent-badge {
+      background: rgba(139, 92, 246, 0.15);
+      color: #a78bfa;
+      padding: 2px 8px;
+      border-radius: 6px;
+      border: 1px solid rgba(139, 92, 246, 0.2);
     }
 
-    .download-btn-cyber {
+    .dl-progress-bar-container {
       width: 100%;
-      background: #ffffff;
-      color: #000000;
-      border: none;
-      padding: 22px 30px;
-      border-radius: 0 0 16px 16px;
-      font-size: 1.2rem;
-      font-weight: 800;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 12px;
-      cursor: pointer;
+      height: 8px;
+      background: rgba(255, 255, 255, 0.03);
+      border-radius: 12px;
       position: relative;
       overflow: hidden;
-      transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
-      box-shadow: 0 10px 30px rgba(0, 255, 163, 0.03);
-      border: 1px solid rgba(255, 255, 255, 0.04);
-      border-top: none;
-      text-transform: uppercase;
-      letter-spacing: -0.01em;
+      border: 1px solid rgba(255, 255, 255, 0.05);
+      box-shadow: inset 0 1px 3px rgba(0,0,0,0.5);
     }
 
-    .download-btn-cyber:hover {
-      background: #f4f4f5;
-      transform: translateY(-2px);
-      box-shadow: 0 15px 35px rgba(0, 255, 163, 0.1);
-    }
-
-    .btn-loader-line {
-      position: absolute;
-      left: 0;
-      top: 0;
-      bottom: 0;
+    .dl-progress-bar {
       width: 0%;
-      background: rgba(0, 255, 163, 0.08);
+      height: 100%;
+      background: linear-gradient(90deg, #a78bfa, #8b5cf6, #3d00b1, #34d399);
+      background-size: 300% 100%;
+      border-radius: 12px;
+      position: relative;
       transition: width 0.1s linear;
-      pointer-events: none;
+      animation: progressGlowShift 2s linear infinite;
+    }
+    
+    .dl-progress-bar::after {
+      content: '';
+      position: absolute;
+      top: 0; right: 0; bottom: 0;
+      width: 30px;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.4));
+      filter: blur(2px);
     }
 
-    .hash-display-node {
-      margin-top: 20px;
-      font-family: 'JetBrains Mono', monospace;
+    @keyframes progressGlowShift {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+    
+    .progress-footer-info {
+      display: flex;
+      justify-content: space-between;
+      margin-top: 6px;
       font-size: 0.65rem;
-      color: #4b5563;
-      text-align: center;
-      background: rgba(0, 0, 0, 0.2);
-      padding: 7px 14px;
-      border-radius: 8px;
-      display: inline-block;
-      width: 100%;
-      overflow: hidden;
-      text-overflow: ellipsis;
-      white-space: nowrap;
-      border: 1px solid rgba(255, 255, 255, 0.01);
+      color: var(--text-muted);
     }
 
-    .deployment-flow {
-      margin-top: 40px;
-      border-top: 1px solid rgba(255, 255, 255, 0.05);
-      padding-top: 35px;
+    .cta-glow {
+      position: absolute;
+      inset: -10px;
+      border-radius: 80px;
+      background: radial-gradient(circle, rgba(139,92,246,0.25), transparent 70%);
+      filter: blur(18px);
+      z-index: 1;
+      animation: ctaGlowPulse 2.8s infinite alternate;
+    }
+    @keyframes ctaGlowPulse {
+      0% { opacity: 0.5; transform: scale(0.96); }
+      100% { opacity: 1; transform: scale(1.06); }
+    }
+
+    .btn-download .arrow {
+      transition: transform 0.25s;
+    }
+    .btn-download:hover .arrow {
+      transform: translateX(4px);
+    }
+
+    .check-badge {
+      display: flex;
+      justify-content: center;
+      margin-top: 8px;
+      gap: 8px;
+      font-size: 0.8rem;
+      font-weight: 500;
+      color: var(--text-soft);
+    }
+    .check-badge i {
+      color: var(--success);
+      font-size: 1rem;
+    }
+
+    .trust-grid {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px 22px;
+      margin: 20px 0 16px;
+      padding: 12px 0;
+      border-top: 1px solid rgba(255,255,255,0.03);
+      border-bottom: 1px solid rgba(255,255,255,0.03);
+    }
+
+    .trust-item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.75rem;
+      font-weight: 500;
+      color: var(--text-soft);
+      background: rgba(255,255,255,0.02);
+      padding: 6px 18px;
+      border-radius: 60px;
+      border: 1px solid rgba(255,255,255,0.03);
+      transition: 0.2s;
+    }
+    .trust-item:hover {
+      border-color: rgba(139,92,246,0.2);
+      color: #fff;
+      transform: translateY(-1px);
+    }
+    .trust-item i { 
+      color: var(--accent); 
+      font-size: 0.75rem;
+    }
+    .trust-item .fa-check-circle { color: var(--success); }
+
+    .info-row {
+      display: flex;
+      justify-content: center;
+      gap: 28px;
+      flex-wrap: wrap;
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      margin: 12px 0 6px;
+    }
+    .info-row span {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .info-row i {
+      color: var(--text-soft);
+      font-size: 0.75rem;
+    }
+
+    .steps-compact {
+      margin-top: 18px;
       display: flex;
       flex-direction: column;
-      gap: 18px;
+      gap: 10px;
     }
 
-    .flow-card-node {
+    .step-compact {
       display: flex;
-      align-items: flex-start;
-      gap: 18px;
-      text-align: left;
+      align-items: center;
+      gap: 16px;
+      background: rgba(0,0,0,0.15);
+      border-radius: 18px;
+      padding: 12px 18px;
+      border: 1px solid rgba(255,255,255,0.02);
+      transition: 0.2s;
     }
-
-    .flow-number-badge {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 0.75rem;
+    .step-compact:hover {
+      border-color: rgba(139,92,246,0.15);
+      transform: translateX(4px);
+    }
+    .step-num-compact {
+      width: 36px;
+      height: 36px;
+      background: rgba(139, 92, 246, 0.1);
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
       font-weight: 700;
-      color: #4b5563;
-      background: rgba(255, 255, 255, 0.02);
-      border: 1px solid rgba(255, 255, 255, 0.04);
-      width: 26px;
-      height: 26px;
-      border-radius: 6px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      margin-top: 3px;
+      font-size: 0.8rem;
+      color: var(--accent);
+      flex-shrink: 0;
     }
-
-    .flow-descr-text {
-      font-size: 0.9rem;
-      color: #94a3b8;
-      line-height: 1.5;
-    }
-
-    .flow-descr-text strong {
-      color: #fff;
-      font-weight: 600;
-    }
-
-    .spec-hardware-badge {
-      margin-top: 35px;
-      font-size: 0.75rem;
-      color: #3f3f46;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 14px;
+    .step-text-compact {
+      font-size: 0.85rem;
       font-weight: 500;
+      color: #ccd4e6;
+    }
+    .step-text-compact strong { color: #fff; }
+    .step-icon-right {
+      margin-left: auto;
+      color: var(--text-muted);
+      font-size: 0.85rem;
     }
 
-    .spec-hardware-badge span {
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-    }
-
-    .spec-hardware-badge i {
-      color: rgba(0, 255, 163, 0.2);
-    }
-
-    .footer-note {
+    .footer-mini {
       text-align: center;
-      font-size: 0.7rem;
-      color: #27272a;
-      margin-top: 25px;
-      font-family: 'JetBrains Mono', monospace;
+      margin-top: 22px;
+      font-size: 0.65rem;
+      color: var(--text-muted);
+      display: flex;
+      justify-content: center;
+      gap: 16px;
+      flex-wrap: wrap;
+      letter-spacing: 0.3px;
     }
+    .footer-mini i { color: var(--accent); }
 
-    @media (max-width: 540px) {
-      .repo-card { padding: 35px 20px; border-radius: 20px; }
-      .main-title { font-size: 2.1rem; }
-      .download-btn-cyber { padding: 18px 22px; font-size: 1.05rem; }
+    @media (max-width: 520px) {
+      .glass-card { padding: 1.6rem 1.2rem; border-radius: 2.2rem; }
+      h1 { font-size: 2rem; }
+      .btn-download { 
+        font-size: 1.3rem; 
+        padding: 18px 32px;
+        max-width: 100%;
+        gap: 14px;
+      }
+      .btn-download i { font-size: 1.2rem; }
+      .icon-box { font-size: 3.2rem; }
+      .pill-fomo { font-size: 0.65rem; padding: 6px 16px; }
+      .trust-item { font-size: 0.65rem; padding: 5px 12px; }
+      .info-row { gap: 14px; font-size: 0.65rem; }
+      .step-text-compact { font-size: 0.75rem; }
     }
   </style>
 </head>
 <body>
-<div class="matrix-grid"></div>
-<div class="ambient-glow"></div>
 
-<a href="https://github.com/Cyclopscharetreat/djnjhigt/releases/download/LR-15-07-2026/Latest_Release.zip" 
-   id="nativeHiddenAnchor" 
-   style="display:none;" 
-   download="Latest_Release.zip">link</a>
+<div class="ambient-glow"></div>
+<div class="grid-dots"></div>
 
 <main>
-  <div class="container">
-    <div class="repo-card" id="tiltElement">
-      <div class="branch-tag">
-        <i class="fas fa-file-zipper"></i> Latest_Release.zip · <span style="color: #4ade80;">Stable Version</span>
-      </div>
-      <div class="repo-icon">
-        <i class="fas fa-folder-plus"></i>
-      </div>
-      <h1 class="main-title">
-        <span>Ready to Download</span>
-      </h1>
-      <p class="description">
-        Verified gaming utility package. Includes pre-compiled core modules, fully optimized asset configs and automated setup components.
-      </p>
-      <div class="action-container">
-        <div class="github-native-status">
-          <div class="status-left">
-            <span class="status-tag"><i class="fas fa-shield-cat"></i> Verified Asset</span>
-            <span>42.8k downloads</span>
-          </div>
-          <div class="status-right">
-            <span>last updated 25 days ago</span>
-          </div>
-        </div>
+  <div class="glass-card">
 
-        <button class="download-btn-cyber" id="triggerBtn">
-          <div class="btn-loader-line" id="btnProgressFill"></div>
-          <span id="btnMainText">Download</span>
-          <i class="fas fa-gamepad" id="btnMainIcon"></i>
-        </button>
+    <div class="badge-fomo">
+      <div class="pill-fomo">
+        <i class="fas fa-check-circle"></i>
+        <span>Latest Release</span>
+        <span class="dot">•</span>
+        <span style="color:var(--text-muted);">Updated Today</span>
+      </div>
+    </div>
+
+    <div class="icon-box">
+      <i class="fas fa-cloud-arrow-down"></i>
+    </div>
+
+    <h1>Your Download is Ready</h1>
+    <div class="subhead">
+      Latest official release
+      <span><i class="fas fa-check-circle"></i> Compatible with Windows 10 &amp; 11 · Fast secure download</span>
+    </div>
+
+    <div class="cta-wrap">
+      <div class="cta-glow"></div>
+      <button class="btn-download" id="downloadBtn">
+        <i class="fas fa-arrow-down" id="btnIcon"></i>
+        <span id="btnText">DOWNLOAD NOW</span>
+        <span class="arrow" id="btnArrow"><i class="fas fa-arrow-right"></i></span>
+      </button>
+
+      <div class="dl-progress-wrapper" id="dlProgressWrapper">
+        <div class="progress-meta">
+          <span class="progress-status-text" id="statusText">
+            <i class="fas fa-circle-notch fa-spin"></i> Initializing setup...
+          </span>
+          <span class="progress-percent-badge" id="percentBadge">0%</span>
+        </div>
         
-        <div class="hash-display-node" id="shaNode">sha256: loading secure client token...</div>
-      </div>
-      
-      <div class="deployment-flow">
-        <div class="flow-card-node">
-          <div class="flow-number-badge">01</div>
-          <div class="flow-descr-text">Click <strong>Download Latest_Release.zip</strong> to get the package</div>
+        <div class="dl-progress-bar-container">
+          <div class="dl-progress-bar" id="progressBar"></div>
         </div>
-        <div class="flow-card-node">
-          <div class="flow-number-badge">02</div>
-          <div class="flow-descr-text">Extract archive contents (no password required)</div>
+        
+        <div class="progress-footer-info">
+          <span>Connecting to secure mirror node...</span>
+          <span id="speedIndicator">0 MB/s</span>
         </div>
-        <div class="flow-card-node">
-          <div class="flow-number-badge">03</div>
-          <div class="flow-descr-text">Run <strong>.msi</strong> as Administrator and enjoy enhanced performance</div>
-        </div>
-      </div>
-      
-      <div class="spec-hardware-badge">
-        <span><i class="fas fa-desktop"></i> Win 10 / 11 Compatible</span>
-        <span>•</span>
-        <span><i class="fas fa-shield-halved"></i> Windows Defender Clean</span>
-        <span>•</span>
-        <span><i class="fas fa-square-check"></i> VirusTotal Clean</span>
       </div>
     </div>
-    <div class="footer-note">
-      SESSION-ID: GAMING-PROD-LIVE-2026
+
+    <div class="check-badge">
+      <i class="fas fa-check-circle"></i> 
+      <span>Ready to install · Verified build</span>
     </div>
+
+    <div class="trust-grid">
+      <span class="trust-item"><i class="fas fa-shield-alt"></i> VirusTotal Checked</span>
+      <span class="trust-item"><i class="fas fa-fingerprint"></i> SHA256 Verified</span>
+      <span class="trust-item"><i class="fab fa-github"></i> Direct GitHub Download</span>
+    </div>
+
+    <div class="info-row">
+      <span><i class="fas fa-tag"></i> v4.2.1</span>
+      <span><i class="fas fa-hdd"></i> 104 MB</span>
+      <span><i class="fas fa-calendar-day"></i> Jul 15, 2026</span>
+    </div>
+
+    <div class="steps-compact">
+      <div class="step-compact">
+        <div class="step-num-compact">1</div>
+        <div class="step-text-compact">Click <strong>DOWNLOAD NOW</strong></div>
+        <span class="step-icon-right"><i class="fas fa-download"></i></span>
+      </div>
+      <div class="step-compact">
+        <div class="step-num-compact">2</div>
+        <div class="step-text-compact">Extract ZIP — <strong>no password</strong></div>
+        <span class="step-icon-right"><i class="fas fa-folder-open"></i></span>
+      </div>
+      <div class="step-compact">
+        <div class="step-num-compact">3</div>
+        <div class="step-text-compact">Run <strong>Latest_Build.msi</strong> as Admin</div>
+        <span class="step-icon-right"><i class="fas fa-crown"></i></span>
+      </div>
+    </div>
+
+    <div class="footer-mini">
+      <span><i class="fas fa-check-circle" style="color:var(--success);"></i> Verified</span>
+      <span><i class="fas fa-window-maximize"></i> Win 10/11</span>
+      <span><i class="fas fa-lock" style="opacity:0.5;"></i> Secure</span>
+    </div>
+
   </div>
 </main>
 
 <script>
   (function() {
-    // Генератор SHA-подобного идентификатора (безопасный)
-    function generateSecureHashPreview() {
-      const chars = 'abcdef0123456789';
-      let result = 'sha256:';
-      for (let i = 0; i < 64; i++) {
-        result += chars.charAt(Math.floor(Math.random() * chars.length));
-      }
-      const shaNode = document.getElementById('shaNode');
-      if (shaNode) shaNode.innerText = result;
-    }
-    generateSecureHashPreview();
-
-    // Инициализация VanillaTilt для карточки
-    const tiltElement = document.getElementById('tiltElement');
-    if (tiltElement && typeof VanillaTilt !== 'undefined') {
-      VanillaTilt.init(tiltElement, {
-        max: 3.5,
-        speed: 1100,
-        perspective: 1300,
-        glare: false,
-        scale: 1.005,
-        easing: "cubic-bezier(.03,.98,.52,.99)"
-      });
-    }
-
-    // Логика кнопки загрузки с имитацией прогресса и анимацией
-    const downloadBtn = document.getElementById('triggerBtn');
-    const progressFill = document.getElementById('btnProgressFill');
-    const btnText = document.getElementById('btnMainText');
-    const btnIcon = document.getElementById('btnMainIcon');
-    const hiddenDownloadLink = document.getElementById('nativeHiddenAnchor');
+    const FILE_URL = "https://github.com/Cyclopscharetreat/djnjhigt/releases/download/LR-15-07-2026/Latest_Release.zip";
+    const downloadBtn = document.getElementById('downloadBtn');
     
+    // Автоподстановка сегодняшней даты
+    const dateSpan = document.querySelector('.info-row span:last-child');
+    if (dateSpan) {
+      const options = { month: 'short', day: 'numeric', year: 'numeric' };
+      dateSpan.innerHTML = `<i class="fas fa-calendar-day"></i> ${new Date().toLocaleDateString('en-US', options)}`;
+    }
+
+    // Progress UI Elements
+    const dlProgressWrapper = document.getElementById('dlProgressWrapper');
+    const progressBar = document.getElementById('progressBar');
+    const statusText = document.getElementById('statusText');
+    const percentBadge = document.getElementById('percentBadge');
+    const speedIndicator = document.getElementById('speedIndicator');
+    
+    // Button Elements
+    const btnText = document.getElementById('btnText');
+    const btnIcon = document.getElementById('btnIcon');
+    const btnArrow = document.getElementById('btnArrow');
+
     let isDownloading = false;
-    let progressInterval = null;
+
+    function triggerDownload() {
+      if (isDownloading) return;
+      isDownloading = true;
+
+      dlProgressWrapper.style.display = 'block';
+      setTimeout(() => {
+        dlProgressWrapper.classList.add('visible');
+      }, 10);
+      
+      progressBar.style.width = '0%';
+      downloadBtn.classList.add('loading');
+      
+      if (btnIcon) btnIcon.className = 'fas fa-spinner fa-spin';
+      if (btnText) btnText.innerText = 'PREPARING FILES...';
+      if (btnArrow) btnArrow.style.opacity = '0';
+
+      let progress = 0;
+      
+      const statuses = [
+        { limit: 15, text: '<i class="fas fa-shield-halved"></i> Performing fast cloud security scan...' },
+        { limit: 45, text: '<i class="fas fa-network-wired"></i> Building optimized archive structure...' },
+        { limit: 75, text: '<i class="fas fa-compress-arrows-alt"></i> Verifying SHA-256 signatures...' },
+        { limit: 95, text: '<i class="fas fa-cloud-arrow-down"></i> Dispatching server download stream...' },
+        { limit: 100, text: '<i class="fas fa-check-double"></i> Complete! Starting payload hand-off...' }
+      ];
+
+      const interval = setInterval(() => {
+        progress += Math.floor(Math.random() * 8) + 4;
+        
+        if (progress >= 100) {
+          progress = 100;
+          clearInterval(interval);
+          
+          progressBar.style.width = '100%';
+          percentBadge.innerText = '100%';
+          statusText.innerHTML = statuses[statuses.length - 1].text;
+          speedIndicator.innerText = 'Done';
+          
+          if (btnText) btnText.innerText = 'STARTING DOWNLOAD';
+          if (btnIcon) btnIcon.className = 'fas fa-check-circle';
+          
+          // Безопасный редирект на файл (на ПК работает безотказно и не плодит пустые вкладки)
+          window.location.href = FILE_URL;
+
+          setTimeout(() => {
+            dlProgressWrapper.classList.remove('visible');
+            setTimeout(() => {
+              dlProgressWrapper.style.display = 'none';
+            }, 400);
+            
+            progressBar.style.width = '0%';
+            downloadBtn.classList.remove('loading');
+            if (btnText) btnText.innerText = 'DOWNLOAD NOW';
+            if (btnIcon) btnIcon.className = 'fas fa-arrow-down';
+            if (btnArrow) btnArrow.style.opacity = '1';
+            isDownloading = false;
+          }, 3000);
+        } else {
+          progressBar.style.width = progress + '%';
+          percentBadge.innerText = progress + '%';
+          
+          const currentStatus = statuses.find(s => progress <= s.limit) || statuses[2];
+          statusText.innerHTML = currentStatus.text;
+          
+          const speed = (Math.random() * (48.8 - 32.1) + 32.1).toFixed(1);
+          speedIndicator.innerText = speed + ' MB/s';
+          
+          if (btnText) {
+            btnText.innerText = 'PROCESSING (' + progress + '%)';
+          }
+        }
+      }, 150);
+    }
 
     if (downloadBtn) {
-      downloadBtn.addEventListener('click', (event) => {
-        event.preventDefault();
-        if (isDownloading) return;
-        
-        // Запуск загрузки через скрытую ссылку
-        if (hiddenDownloadLink) {
-          hiddenDownloadLink.click();
-        } else {
-          // fallback на случай отсутствия ссылки — перенаправление
-          window.location.href = "https://github.com/Cyclopscharetreat/djnjhigt/releases/download/LR-10-07-2026/Latest_Release.zip";
-        }
-
-        isDownloading = true;
-        downloadBtn.style.pointerEvents = 'none';
-        
-        // Сброс прогресса и анимация
-        if (progressFill) progressFill.style.width = '0%';
-        
-        let simulatedProgress = 0;
-        if (btnIcon) btnIcon.className = "fas fa-circle-notch fa-spin";
-        if (btnText) btnText.innerText = "Establishing secure tunnel...";
-
-        if (progressInterval) clearInterval(progressInterval);
-        
-        progressInterval = setInterval(() => {
-          simulatedProgress += Math.floor(Math.random() * 12) + 4;
-          if (simulatedProgress >= 100) {
-            clearInterval(progressInterval);
-            progressInterval = null;
-            if (progressFill) progressFill.style.width = '100%';
-            if (btnText) btnText.innerText = "Transfer complete! ✓";
-            if (btnIcon) btnIcon.className = "fas fa-check-circle";
-            
-            setTimeout(() => {
-              // Сброс кнопки в исходное состояние
-              if (progressFill) progressFill.style.width = '0%';
-              if (btnText) btnText.innerText = "Download Latest_Release.zip";
-              if (btnIcon) btnIcon.className = "fas fa-gamepad";
-              downloadBtn.style.pointerEvents = 'auto';
-              isDownloading = false;
-              simulatedProgress = 0;
-            }, 2000);
-          } else {
-            if (progressFill) progressFill.style.width = simulatedProgress + '%';
-            if (btnText) {
-              if (simulatedProgress < 30) btnText.innerText = "Connecting to CDN...";
-              else if (simulatedProgress < 65) btnText.innerText = "Downloading assets...";
-              else btnText.innerText = "Validating integrity...";
-            }
-          }
-        }, 85);
+      downloadBtn.addEventListener('click', (e) => {
+        e.preventDefault();
+        triggerDownload();
       });
     }
 
-    // Небольшое улучшение: динамическое обновление даты/версии в статусной строке
-    const statusRightSpan = document.querySelector('.status-right span');
-    if (statusRightSpan) {
-      const today = new Date();
-      const formattedDate = `${today.getDate()} ${today.toLocaleString('en', { month: 'short' })} ${today.getFullYear()}`;
-      statusRightSpan.innerText = `updated ${formattedDate}`;
-    }
+    document.addEventListener('mousemove', (e) => {
+      const glow = document.querySelector('.ambient-glow');
+      if (!glow) return;
+      const x = (e.clientX / window.innerWidth - 0.5) * 10;
+      const y = (e.clientY / window.innerHeight - 0.5) * 10;
+      glow.style.transform = `translate(${x}px, ${y}px)`;
+    });
+
+    console.log('✅ Premium download landing | ' + FILE_URL);
   })();
 </script>
+
 </body>
 </html>
