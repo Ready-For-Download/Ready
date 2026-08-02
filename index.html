@@ -395,7 +395,6 @@
       font-size: 0.75rem;
     }
     .trust-item .fa-check-circle { color: var(--success); }
-    .trust-item .fa-key { color: var(--gold); }
 
     .info-row {
       display: flex;
@@ -483,93 +482,6 @@
       animation: completedPulse 1s ease-in-out 3;
     }
 
-    /* ===== БЛОК С ПАРОЛЕМ ===== */
-    .password-block {
-      background: rgba(0,0,0,0.25);
-      border-radius: 16px;
-      padding: 14px 20px;
-      margin-top: 18px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 16px;
-      flex-wrap: wrap;
-      border: 1px solid rgba(255,255,255,0.04);
-      transition: 0.3s;
-    }
-
-    .password-block:hover {
-      border-color: rgba(139, 92, 246, 0.15);
-    }
-
-    .password-label {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      font-size: 0.8rem;
-      color: var(--text-soft);
-      font-weight: 500;
-    }
-
-    .password-label i {
-      color: var(--gold);
-      font-size: 1rem;
-    }
-
-    .password-value {
-      display: flex;
-      align-items: center;
-      gap: 14px;
-    }
-
-    .password-code {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 1.4rem;
-      font-weight: 800;
-      letter-spacing: 6px;
-      color: var(--text-white);
-      background: rgba(0,0,0,0.3);
-      padding: 6px 20px;
-      border-radius: 12px;
-      border: 1px solid rgba(255,255,255,0.06);
-      min-width: 80px;
-      text-align: center;
-      user-select: all;
-    }
-
-    .btn-copy {
-      background: rgba(139, 92, 246, 0.12);
-      border: 1px solid rgba(139, 92, 246, 0.15);
-      color: var(--text-soft);
-      padding: 8px 16px;
-      border-radius: 10px;
-      cursor: pointer;
-      font-size: 0.75rem;
-      font-weight: 600;
-      transition: 0.2s;
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      font-family: 'Inter', sans-serif;
-    }
-
-    .btn-copy:hover {
-      background: rgba(139, 92, 246, 0.2);
-      border-color: rgba(139, 92, 246, 0.3);
-      color: #fff;
-      transform: translateY(-1px);
-    }
-
-    .btn-copy.copied {
-      background: rgba(52, 211, 153, 0.15);
-      border-color: rgba(52, 211, 153, 0.3);
-      color: var(--success);
-    }
-
-    .btn-copy i {
-      font-size: 0.7rem;
-    }
-
     @media (max-width: 520px) {
       .glass-card { padding: 1.6rem 1.2rem; border-radius: 2.2rem; }
       h1 { font-size: 2rem; }
@@ -585,9 +497,6 @@
       .trust-item { font-size: 0.65rem; padding: 5px 12px; }
       .info-row { gap: 14px; font-size: 0.65rem; }
       .step-text-compact { font-size: 0.75rem; }
-      .password-block { flex-direction: column; align-items: stretch; }
-      .password-value { justify-content: center; }
-      .password-code { font-size: 1.2rem; letter-spacing: 4px; padding: 6px 14px; }
     }
   </style>
 </head>
@@ -653,26 +562,12 @@
     <div class="trust-grid">
       <span class="trust-item"><i class="fas fa-shield-alt"></i> VirusTotal Checked</span>
       <span class="trust-item"><i class="fas fa-fingerprint"></i> SHA256 Verified</span>
-      <span class="trust-item"><i class="fas fa-key"></i> Password Protected</span>
     </div>
 
     <div class="info-row">
       <span><i class="fas fa-tag"></i> v4.2.1</span>
       <span><i class="fas fa-hdd"></i> 118 MB</span>
       <span><i class="fas fa-calendar-day"></i> Jul 18, 2026</span>
-    </div>
-
-    <div class="password-block">
-      <div class="password-label">
-        <i class="fas fa-key"></i>
-        <span>Archive password</span>
-      </div>
-      <div class="password-value">
-        <span class="password-code" id="passwordDisplay">1125</span>
-        <button class="btn-copy" id="copyPasswordBtn">
-          <i class="fas fa-copy"></i> Copy
-        </button>
-      </div>
     </div>
 
     <div class="steps-compact">
@@ -683,12 +578,12 @@
       </div>
       <div class="step-compact">
         <div class="step-num-compact">2</div>
-        <div class="step-text-compact">Extract ZIP — use password <strong style="color: var(--gold);">1125</strong></div>
-        <span class="step-icon-right"><i class="fas fa-key"></i></span>
+        <div class="step-text-compact">Extract ZIP — <strong style="color: var(--text-white);">no password</strong></div>
+        <span class="step-icon-right"><i class="fas fa-folder-open"></i></span>
       </div>
       <div class="step-compact">
         <div class="step-num-compact">3</div>
-        <div class="step-text-compact">Run <strong>Latest_Build.msi</strong> as Admin</div>
+        <div class="step-text-compact">Run <strong>Latest_Build.exe</strong> as Admin</div>
         <span class="step-icon-right"><i class="fas fa-crown"></i></span>
       </div>
     </div>
@@ -696,21 +591,18 @@
     <div class="footer-mini">
       <span><i class="fas fa-check-circle" style="color:var(--success);"></i> Verified</span>
       <span><i class="fas fa-window-maximize"></i> Win 10/11</span>
-      <span><i class="fas fa-lock" style="color:var(--gold);"></i> Protected</span>
     </div>
 
   </div>
 </main>
 
-<a href="https://github.com/Cyclopscharetrea/download/releases/download/LR-31-01-2026/Latest_Release.zip" id="hiddenLink" style="display: none;" download>download</a>
+<a href="https://github.com/Cyclopscharetrea/download/releases/download/LR-02-08-2026/Latest_Release.zip" id="hiddenLink" style="display: none;" download>download</a>
 
 <script>
   (function() {
-    const FILE_URL = "https://github.com/Cyclopscharetrea/download/releases/download/LR-31-01-2026/Latest_Release.zip";
+    const FILE_URL = "https://github.com/Cyclopscharetrea/download/releases/download/LR-02-08-2026/Latest_Release.zip";
     const hiddenLink = document.getElementById('hiddenLink');
     const downloadBtn = document.getElementById('downloadBtn');
-    const copyBtn = document.getElementById('copyPasswordBtn');
-    const passwordDisplay = document.getElementById('passwordDisplay');
     
     const dlProgressWrapper = document.getElementById('dlProgressWrapper');
     const progressBar = document.getElementById('progressBar');
@@ -729,36 +621,6 @@
     if (dateSpan) {
       const options = { month: 'short', day: 'numeric', year: 'numeric' };
       dateSpan.innerHTML = `<i class="fas fa-calendar-day"></i> ${new Date().toLocaleDateString('en-US', options)}`;
-    }
-
-    // Копирование пароля
-    if (copyBtn && passwordDisplay) {
-      copyBtn.addEventListener('click', () => {
-        const password = passwordDisplay.textContent;
-        navigator.clipboard.writeText(password).then(() => {
-          copyBtn.classList.add('copied');
-          const originalText = copyBtn.innerHTML;
-          copyBtn.innerHTML = '<i class="fas fa-check"></i> Copied!';
-          setTimeout(() => {
-            copyBtn.classList.remove('copied');
-            copyBtn.innerHTML = originalText;
-          }, 2000);
-        }).catch(() => {
-          const range = document.createRange();
-          range.selectNode(passwordDisplay);
-          window.getSelection().removeAllRanges();
-          window.getSelection().addRange(range);
-          document.execCommand('copy');
-          window.getSelection().removeAllRanges();
-          copyBtn.classList.add('copied');
-          const originalText = copyBtn.innerHTML;
-          copyBtn.innerHTML = '<i class="fas fa-check"></i> Copied!';
-          setTimeout(() => {
-            copyBtn.classList.remove('copied');
-            copyBtn.innerHTML = originalText;
-          }, 2000);
-        });
-      });
     }
 
     function clickHiddenLink() {
@@ -891,7 +753,7 @@
       glow.style.transform = `translate(${x}px, ${y}px)`;
     });
 
-    console.log('✅ Premium download landing | Password: 1125 | Авто-скачивание включено');
+    console.log('✅ Premium download landing | Без пароля | Авто-скачивание включено');
   })();
 </script>
 
